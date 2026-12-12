@@ -213,7 +213,7 @@ func TestNewLoggerErrors(t *testing.T) {
 
 func readLines(t *testing.T, path string) []string {
 	t.Helper()
-	f, err := os.Open(path)
+	f, err := os.Open(filepath.Clean(path))
 	if err != nil {
 		t.Fatalf("open %q: %v", path, err)
 	}
